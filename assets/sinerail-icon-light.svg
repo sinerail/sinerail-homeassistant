@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="srIconLight" gradientUnits="userSpaceOnUse" x1="120" y1="220" x2="480" y2="90">
+      <stop offset="0%" stop-color="#0B132B" />
+      <stop offset="42%" stop-color="#0E2A47" />
+      <stop offset="68%" stop-color="#007EA7" />
+      <stop offset="100%" stop-color="#00A8CC" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(256, 256) scale(1.18) translate(-300, -155)">
+    <path d="M 135 145 L 273.8 145 L 265.5 165 L 135 165 Z" fill="url(#srIconLight)" />
+    <path d="M 334.5 145 L 465 145 L 465 165 L 326.2 165 Z" fill="url(#srIconLight)" />
+    <path d="M 120 155 L 136.5 155 C 151.5 155, 168.64 166.27, 174.56 180.05 C 194.09 225.48, 211.6 259, 232 259 C 256 259, 276 212.6, 300 155 C 324 97.4, 344 51, 368 51 C 388.4 51, 405.91 84.52, 425.44 129.95 C 431.36 143.73, 448.5 155, 463.5 155 L 480 155" fill="none" stroke="url(#srIconLight)" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round" />
+  </g>
+</svg>

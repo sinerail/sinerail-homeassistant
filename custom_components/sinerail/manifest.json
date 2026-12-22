@@ -1,0 +1,22 @@
+{
+  "domain": "sinerail",
+  "name": "SineRail",
+  "categories": ["energy.meters_monitoring"],
+  "codeowners": ["@sinerail"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://sinerail.com/docs",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/sinerail/sinerail-homeassistant/issues",
+  "version": "1.0.0",
+  "zeroconf": [
+    {
+      "type": "_http._tcp.local.",
+      "properties": {
+        "vendor": "sinerail",
+        "model": "em4-poe"
+      }
+    }
+  ]
+}

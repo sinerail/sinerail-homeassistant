@@ -1,0 +1,92 @@
+"""Tests for binary_sensor, button, event, and diagnostics platforms."""
+
+from __future__ import annotations
+
+from unittest.mock import AsyncMock, MagicMock
+
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT
+from homeassistant.core import HomeAssistant
+
+from custom_components.sinerail.binary_sensor import (
+    BINARY_SENSOR_DESCRIPTIONS,
+    SineRailBinarySensorEntity,
+)
+from custom_components.sinerail.button import BUTTON_DESCRIPTIONS, SineRailButtonEntity
+from custom_components.sinerail.diagnostics import async_get_config_entry_diagnostics
+from custom_components.sinerail.event import SineRailAlarmEventEntity
+
+
+def test_binary_sensors_map_all_7_alarms_and_health(mock_coordinator) -> None:
+    by_slot = {
+        d.slot: SineRailBinarySensorEntity(mock_coordinator, d)
+        for d in BINARY_SENSOR_DESCRIPTIONS
+    }
+    assert by_slot["alm_voltage"].is_on is True
+    assert by_slot["alm_voltage"].entity_description.device_class is BinarySensorDeviceClass.PROBLEM
+    assert by_slot["alm_voltage"].extra_state_attributes["reason"] == "OV CH0 256.2V"
+    assert by_slot["alm_outage"].is_on is False
+    assert by_slot["eth_link"].is_on is True
+    assert by_slot["afe_online"].is_on is True
+    assert by_slot["alm_voltage"].unique_id == "sn_sr2612_0001_alm_voltage"
+
+
+async def test_button_press_invokes_api(mock_coordinator) -> None:
+    mock_coordinator.api.async_send_action = AsyncMock(return_value={"ok": True})
+    mock_coordinator.async_request_refresh = AsyncMock()
+
+    by_slot = {d.slot: SineRailButtonEntity(mock_coordinator, d) for d in BUTTON_DESCRIPTIONS}
+    await by_slot["btn_clear_energy"].async_press()
+    mock_coordinator.api.async_send_action.assert_awaited_with("clear_energy")
+    mock_coordinator.async_request_refresh.assert_awaited_once()
+
+    mock_coordinator.async_request_refresh.reset_mock()
+    await by_slot["btn_reboot"].async_press()
+    mock_coordinator.api.async_send_action.assert_awaited_with("reboot")
+    mock_coordinator.async_request_refresh.assert_not_awaited()
+
+
+def test_event_entity_triggers_only_on_newer_seq(mock_coordinator) -> None:
+    ent = SineRailAlarmEventEntity(mock_coordinator)
+    ent._trigger_event = MagicMock()
+    ent.async_write_ha_state = MagicMock()
+
+    # Same seq should not re-fire
+    ent._handle_coordinator_update()
+    ent._trigger_event.assert_not_called()
+
+    # Newer seq fires event with attributes
+    mock_coordinator.data.alarms["log"] = [
+        {
+            "seq": 8,
+            "type": "overload",
+            "sev": "CRIT",
+            "ch": 1,
+            "val": 105.4,
+            "act": 1,
+            "msg": "Overload on CH1",
+        }
+    ]
+    ent._handle_coordinator_update()
+    ent._trigger_event.assert_called_once()
+    ev_type, attrs = ent._trigger_event.call_args.args
+    assert ev_type == "overload"
+    assert attrs["seq"] == 8
+    assert attrs["message"] == "Overload on CH1"
+
+
+async def test_diagnostics_redacts_sensitive_fields(mock_coordinator) -> None:
+    entry = MagicMock()
+    entry.entry_id = "abc123"
+    entry.title = "SineRail EM4-PoE"
+    entry.data = {CONF_HOST: "10.2.18.119", CONF_PORT: 80, CONF_PASSWORD: "supersecret"}
+    entry.options = {"scan_interval": 5}
+    entry.runtime_data = mock_coordinator
+
+    diag = await async_get_config_entry_diagnostics(MagicMock(spec=HomeAssistant), entry)
+    assert diag["entry"]["data"][CONF_PASSWORD] == "**REDACTED**"
+    assert diag["entry"]["data"][CONF_HOST] == "**REDACTED**"
+    assert diag["coordinator_data"]["status"]["eth_ip"] == "**REDACTED**"
+    assert diag["coordinator_data"]["status"]["cal_sn"] == "**REDACTED**"
+    assert diag["device_meta"]["serial_number"] == "**REDACTED**"
+    assert diag["coordinator_data"]["telemetry"]["freq"] == 50.02

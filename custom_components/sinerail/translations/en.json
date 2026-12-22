@@ -1,0 +1,156 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to SineRail EM4-PoE",
+        "description": "Enter the IP address or mDNS hostname of your SineRail EM4-PoE meter. Leave the password blank if local WebUI authentication is disabled.",
+        "data": {
+          "host": "Host / IP Address",
+          "port": "HTTP Port",
+          "password": "Admin Password (optional)"
+        }
+      },
+      "auth": {
+        "title": "Authentication Required",
+        "description": "Local admin authentication is enabled on **{name}** (`{host}`). Enter the WebUI admin password to continue.",
+        "data": {
+          "password": "Admin Password"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Discovered SineRail EM4-PoE",
+        "description": "Do you want to add **{name}** (`{host}`) to Home Assistant?",
+        "data": {
+          "password": "Admin Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate SineRail EM4-PoE",
+        "description": "The admin password for **{host}** is no longer valid. Enter the current password.",
+        "data": {
+          "password": "Admin Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure SineRail EM4-PoE",
+        "description": "Update connection details for this meter. Leave the password blank to keep the saved password.",
+        "data": {
+          "host": "Host / IP Address",
+          "port": "HTTP Port",
+          "password": "Admin Password (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the SineRail EM4-PoE meter.",
+      "invalid_auth": "Invalid admin password.",
+      "auth_locked": "Too many failed login attempts. Wait before trying again.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This SineRail EM4-PoE device is already configured.",
+      "cannot_connect": "Failed to connect to the discovered SineRail EM4-PoE meter.",
+      "wrong_device": "The address points to a different SineRail EM4-PoE device.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Connection settings updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SineRail EM4-PoE Options",
+        "description": "Configure how often Home Assistant polls the meter over local HTTP.",
+        "data": {
+          "scan_interval": "Polling Interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_active_power": { "name": "Total Active Power" },
+      "total_reactive_power": { "name": "Total Reactive Power" },
+      "total_apparent_power": { "name": "Total Apparent Power" },
+      "total_power_factor": { "name": "Total Power Factor" },
+      "grid_frequency": { "name": "Grid Frequency" },
+      "line_voltage_ab": { "name": "Line Voltage AB" },
+      "line_voltage_bc": { "name": "Line Voltage BC" },
+      "line_voltage_ca": { "name": "Line Voltage CA" },
+      "total_energy_import": { "name": "Total Energy Import" },
+      "total_energy_export": { "name": "Total Energy Export" },
+      "phase_a_voltage": { "name": "Phase A Voltage" },
+      "phase_a_current": { "name": "Phase A Current" },
+      "phase_a_power": { "name": "Phase A Power" },
+      "phase_a_power_factor": { "name": "Phase A Power Factor" },
+      "phase_a_angle": { "name": "Phase A Phase Angle" },
+      "phase_a_energy_import": { "name": "Phase A Energy Import" },
+      "phase_a_cycle_cost": { "name": "Phase A Cycle Cost" },
+      "phase_b_voltage": { "name": "Phase B Voltage" },
+      "phase_b_current": { "name": "Phase B Current" },
+      "phase_b_power": { "name": "Phase B Power" },
+      "phase_b_power_factor": { "name": "Phase B Power Factor" },
+      "phase_b_angle": { "name": "Phase B Phase Angle" },
+      "phase_b_energy_import": { "name": "Phase B Energy Import" },
+      "phase_b_cycle_cost": { "name": "Phase B Cycle Cost" },
+      "phase_c_voltage": { "name": "Phase C Voltage" },
+      "phase_c_current": { "name": "Phase C Current" },
+      "phase_c_power": { "name": "Phase C Power" },
+      "phase_c_power_factor": { "name": "Phase C Power Factor" },
+      "phase_c_angle": { "name": "Phase C Phase Angle" },
+      "phase_c_energy_import": { "name": "Phase C Energy Import" },
+      "phase_c_cycle_cost": { "name": "Phase C Cycle Cost" },
+      "neutral_current": { "name": "Neutral Current" },
+      "neutral_apparent_power": { "name": "Aux Apparent Power" },
+      "neutral_cycle_cost": { "name": "Neutral / Aux Cycle Cost" },
+      "today_energy_import": { "name": "Today Energy Import" },
+      "today_energy_export": { "name": "Today Energy Export" },
+      "today_solar_generation": { "name": "Today Solar Generation" },
+      "billing_cycle_import": { "name": "Billing Cycle Import" },
+      "billing_cycle_export": { "name": "Billing Cycle Export" },
+      "billing_cycle_solar_generation": { "name": "Billing Cycle Solar Generation" },
+      "year_energy_import": { "name": "Year Energy Import" },
+      "solar_generation_power": { "name": "Solar Generation Power" },
+      "solar_self_consumption": { "name": "Solar Self-Consumption" },
+      "today_electricity_cost": { "name": "Today Electricity Cost" },
+      "today_export_credit": { "name": "Today Export Credit" },
+      "today_net_bill": { "name": "Today Net Bill" },
+      "billing_cycle_cost": { "name": "Billing Cycle Cost" },
+      "billing_cycle_export_credit": { "name": "Billing Cycle Export Credit" },
+      "billing_cycle_net_bill": { "name": "Billing Cycle Net Bill" },
+      "current_tariff_rate": { "name": "Current Tariff Rate" },
+      "current_tariff_tier": { "name": "Current Tariff Tier" },
+      "current_tou_period": { "name": "Current TOU Period" },
+      "tariff_tier_progress": { "name": "Tariff Tier Progress" },
+      "15_min_demand": { "name": "15-Min Demand" },
+      "today_peak_demand": { "name": "Today Peak Demand" },
+      "cycle_peak_demand": { "name": "Cycle Peak Demand" },
+      "wiring_doctor": { "name": "Wiring Doctor" },
+      "factory_calibration": { "name": "Factory Calibration" },
+      "spi_errors": { "name": "SPI Errors" },
+      "afe_hardware_resets": { "name": "AFE Hardware Resets" },
+      "uptime": { "name": "Uptime" },
+      "wi_fi_signal": { "name": "Wi-Fi Signal" },
+      "ip_address": { "name": "IP Address" },
+      "free_heap": { "name": "Free Heap" }
+    },
+    "binary_sensor": {
+      "grid_outage": { "name": "Grid Outage" },
+      "phase_loss": { "name": "Phase Loss" },
+      "voltage_alarm": { "name": "Voltage Out of Range" },
+      "unbalance_neutral": { "name": "Phase Unbalance / Neutral High" },
+      "overload": { "name": "Overload (Current / Power)" },
+      "wiring_sense_fault": { "name": "Wiring / Voltage Sense Fault" },
+      "device_afe_fault": { "name": "Device AFE Fault" },
+      "eth_link": { "name": "Ethernet Link" },
+      "afe_online": { "name": "Metering AFE Online" }
+    },
+    "button": {
+      "clear_energy_counters": { "name": "Clear Energy Counters" },
+      "reset_metering_afe": { "name": "Reset Metering AFE" },
+      "reboot_meter": { "name": "Reboot Meter" }
+    },
+    "event": {
+      "electrical_alarm_event": { "name": "Electrical Alarm Event" }
+    }
+  }
+}

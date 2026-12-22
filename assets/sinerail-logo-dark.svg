@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 256" width="1024" height="256">
+  <defs>
+    <linearGradient id="srLogoDark" gradientUnits="userSpaceOnUse" x1="120" y1="220" x2="480" y2="90">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="45%" stop-color="#BAE6FD" />
+      <stop offset="100%" stop-color="#00D2FF" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(77, 0)">
+    <g transform="translate(28, 128) scale(0.76) translate(-120, -155)">
+      <path d="M 135 145 L 273.8 145 L 265.5 165 L 135 165 Z" fill="url(#srLogoDark)" />
+      <path d="M 334.5 145 L 465 145 L 465 165 L 326.2 165 Z" fill="url(#srLogoDark)" />
+      <path d="M 120 155 L 136.5 155 C 151.5 155, 168.64 166.27, 174.56 180.05 C 194.09 225.48, 211.6 259, 232 259 C 256 259, 276 212.6, 300 155 C 324 97.4, 344 51, 368 51 C 388.4 51, 405.91 84.52, 425.44 129.95 C 431.36 143.73, 448.5 155, 463.5 155 L 480 155" fill="none" stroke="url(#srLogoDark)" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round" />
+    </g>
+    <text x="356" y="176" font-family="'Helvetica Neue', 'SF Pro Display', 'Arial', sans-serif" font-size="132" font-weight="700" letter-spacing="-3" fill="#F8FAFC">SineRail</text>
+  </g>
+</svg>
