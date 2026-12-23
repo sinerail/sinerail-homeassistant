@@ -2,8 +2,9 @@
 
 [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sinerail)
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sinerail&repository=sinerail-homeassistant&category=integration)
+[![Open Energy Dashboard Configuration](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)
 
-Official local-polling Home Assistant integration for **SineRail EM4-PoE** 3-phase / 4-channel smart energy meters, compatible with **Home Assistant 2026.11+ Marketplace** and **HACS**.
+Official local-polling Home Assistant integration for **SineRail** smart DIN-rail devices and energy monitoring hardware (currently supporting **EM4-PoE**, with an extensible architecture for upcoming SineRail hardware), compatible with **Home Assistant 2026.11+ Marketplace** and **HACS**.
 
 It communicates directly with your meter over local HTTP (zero cloud required), supports optional local WebUI admin authentication, exposes all electrical, billing, demand, alarm, and diagnostic entities, and automatically bundles the **SineRail EM4-PoE Cockpit** Lovelace card.
 
@@ -16,7 +17,7 @@ It communicates directly with your meter over local HTTP (zero cloud required), 
 - **Tariff, Billing & 15-Min Demand** — Exposes today/cycle/year energy, electricity cost, export credit, net bill, active tier/TOU rate, solar generation, and 15-minute sliding demand/peak sensors.
 - **7-Point Electrical Alarm Center** — Maps all 7 on-board Core 1 debounced alarms (`grid_outage`, `phase_loss`, `voltage_alarm`, `unbalance_neutral`, `overload`, `wiring_sense_fault`, `device_afe_fault`) to `binary_sensor` (`PROBLEM`) entities plus an `event` entity for alarm log history.
 - **Bundled Cockpit Card** — Automatically registers `/sinerail/www/sinerail-em4-cockpit-card.js` with zero external CDN dependencies and automatically binds to entities from either this integration or MQTT Discovery.
-- **Remote Maintenance** — Adds `Clear Energy Counters`, `Reset Metering AFE`, and `Reboot Meter` buttons.
+- **Remote Maintenance & Safe Firmware Updates** — Adds `Clear Energy Counters`, `Reset Metering AFE`, and `Reboot Meter` buttons plus a native `update` entity that only advertises downloadable firmware binaries.
 - **Redacted Diagnostics** — One-click diagnostic download with automatic redaction of IP addresses, passwords, MACs, SSIDs, and serial numbers.
 - **Native Brand Assets** — Ships light/dark `icon` and `logo` transparent PNG assets in `custom_components/sinerail/brand/`.
 
@@ -43,6 +44,22 @@ Copy `custom_components/sinerail` into your Home Assistant `/config/custom_compo
 1. Discovered meters appear automatically under **Settings → Devices & Services** via Zeroconf.
 2. To add manually, click **Add Integration → SineRail** (or use the badge above), enter your meter's IP address or hostname (e.g. `sinerail-em4-47c4.local`), and enter your admin password if local WebUI authentication is enabled.
 3. Click **Configure** on the integration entry to adjust the polling interval (`2`–`60` seconds, default `5` s).
+
+## Home Assistant Energy Dashboard Setup
+
+Open **Settings → Dashboards → Energy** (or click the **Open Energy Dashboard Configuration** badge above) and map the SineRail sensors that match your wiring topology:
+
+| Energy Dashboard Field | 3-Phase (`3P4W` / `3P3W`) | Split-Phase (`1P3W`) | Single-Phase 4-Circuit (`1P4C`) | Solar PV / Net Metering |
+| --- | --- | --- | --- | --- |
+| **Grid consumption** | `Total Energy Import` | `Total Energy Import` | `Total Energy Import` | `Total Energy Import` |
+| **Import price entity** | `Current Tariff Rate` | `Current Tariff Rate` | `Current Tariff Rate` | `Current Tariff Rate` |
+| **Return to grid** | `Total Energy Export` (optional) | `Total Energy Export` (optional) | `Total Energy Export` (optional) | `Total Energy Export` |
+| **Export price entity** | `Current Export Rate` (optional) | `Current Export Rate` (optional) | `Current Export Rate` (optional) | `Current Export Rate` |
+| **Real-time grid power** | `Total Active Power` | `Total Active Power` | `Total Active Power` | `Total Active Power` |
+| **Solar production** | — | — | — | `Year Solar Generation` (and `Solar Generation Power` for live flow) |
+| **Individual devices** | `Phase A/B/C Energy Import` | `Phase A/B Energy Import` | `Phase A/B/C Energy Import` + `Aux Circuit Cycle Energy` | `Phase A/B/C Energy Import` & `Phase A/B/C Energy Export` |
+
+> Tip: Using `Current Tariff Rate` and `Current Export Rate` lets Home Assistant track hourly costs and export credits automatically based on the TOU/tier schedule configured on your meter.
 
 ## Using the Bundled Cockpit Card
 

@@ -69,6 +69,7 @@ class SineRailData:
     telemetry: dict[str, Any] = field(default_factory=dict)
     alarms: dict[str, Any] = field(default_factory=dict)
     energy_stats: dict[str, Any] = field(default_factory=dict)
+    ota: dict[str, Any] = field(default_factory=dict)
     uptime_s: int | None = None
 
 
@@ -276,6 +277,18 @@ class SineRailApiClient:
         """Fetch billing, per-phase energy, solar, and 15-min demand stats."""
         return await self._async_request_json("GET", "/api/v1/energy/stats")
 
+    async def async_get_ota_status(self, refresh: bool = False) -> dict[str, Any]:
+        """Best-effort fetch of online OTA check status from /api/v1/ota/check."""
+        path = "/api/v1/ota/check?refresh=1" if refresh else "/api/v1/ota/check"
+        try:
+            return await self._async_request_json("GET", path)
+        except SineRailError:
+            return {}
+
+    async def async_install_ota(self) -> dict[str, Any]:
+        """Trigger online OTA firmware installation via POST /api/v1/ota/install."""
+        return await self._async_request_json("POST", "/api/v1/ota/install")
+
     async def async_get_uptime_seconds(self) -> int | None:
         """Best-effort read of em4_uptime_seconds from Prometheus /metrics."""
         url = f"{self.base_url}/metrics"
@@ -298,12 +311,14 @@ class SineRailApiClient:
         telemetry = await self.async_get_telemetry()
         alarms = await self.async_get_alarms()
         energy_stats = await self.async_get_energy_stats()
+        ota = await self.async_get_ota_status()
         uptime_s = await self.async_get_uptime_seconds()
         return SineRailData(
             status=status,
             telemetry=telemetry,
             alarms=alarms,
             energy_stats=energy_stats,
+            ota=ota,
             uptime_s=uptime_s,
         )
 

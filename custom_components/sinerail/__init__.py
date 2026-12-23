@@ -37,6 +37,7 @@ PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
     Platform.BUTTON,
     Platform.EVENT,
+    Platform.UPDATE,
 ]
 
 _STATIC_REGISTERED_KEY = f"{DOMAIN}_static_registered"

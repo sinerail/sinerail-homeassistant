@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to SineRail EM4-PoE",
-        "description": "Enter the IP address or mDNS hostname of your SineRail EM4-PoE meter. Leave the password blank if local WebUI authentication is disabled.",
+        "title": "Connect to SineRail",
+        "description": "Enter the IP address or mDNS hostname of your SineRail device. Leave the password blank if local WebUI authentication is disabled.",
         "data": {
           "host": "Host / IP Address",
           "port": "HTTP Port",
@@ -18,22 +18,22 @@
         }
       },
       "zeroconf_confirm": {
-        "title": "Discovered SineRail EM4-PoE",
+        "title": "Discovered SineRail Device",
         "description": "Do you want to add **{name}** (`{host}`) to Home Assistant?",
         "data": {
           "password": "Admin Password"
         }
       },
       "reauth_confirm": {
-        "title": "Re-authenticate SineRail EM4-PoE",
+        "title": "Re-authenticate SineRail Device",
         "description": "The admin password for **{host}** is no longer valid. Enter the current password.",
         "data": {
           "password": "Admin Password"
         }
       },
       "reconfigure": {
-        "title": "Reconfigure SineRail EM4-PoE",
-        "description": "Update connection details for this meter. Leave the password blank to keep the saved password.",
+        "title": "Reconfigure SineRail Device",
+        "description": "Update connection details for this device. Leave the password blank to keep the saved password.",
         "data": {
           "host": "Host / IP Address",
           "port": "HTTP Port",
@@ -42,15 +42,15 @@
       }
     },
     "error": {
-      "cannot_connect": "Failed to connect to the SineRail EM4-PoE meter.",
+      "cannot_connect": "Failed to connect to the SineRail device.",
       "invalid_auth": "Invalid admin password.",
       "auth_locked": "Too many failed login attempts. Wait before trying again.",
       "unknown": "Unexpected error occurred."
     },
     "abort": {
-      "already_configured": "This SineRail EM4-PoE device is already configured.",
-      "cannot_connect": "Failed to connect to the discovered SineRail EM4-PoE meter.",
-      "wrong_device": "The address points to a different SineRail EM4-PoE device.",
+      "already_configured": "This SineRail device is already configured.",
+      "cannot_connect": "Failed to connect to the discovered SineRail device.",
+      "wrong_device": "The address points to a different SineRail device.",
       "reauth_successful": "Re-authentication succeeded.",
       "reconfigure_successful": "Connection settings updated."
     }
@@ -58,8 +58,8 @@
   "options": {
     "step": {
       "init": {
-        "title": "SineRail EM4-PoE Options",
-        "description": "Configure how often Home Assistant polls the meter over local HTTP.",
+        "title": "SineRail Options",
+        "description": "Configure how often Home Assistant polls the device over local HTTP.",
         "data": {
           "scan_interval": "Polling Interval (seconds)"
         }
@@ -84,6 +84,7 @@
       "phase_a_power_factor": { "name": "Phase A Power Factor" },
       "phase_a_angle": { "name": "Phase A Phase Angle" },
       "phase_a_energy_import": { "name": "Phase A Energy Import" },
+      "phase_a_energy_export": { "name": "Phase A Energy Export" },
       "phase_a_cycle_cost": { "name": "Phase A Cycle Cost" },
       "phase_b_voltage": { "name": "Phase B Voltage" },
       "phase_b_current": { "name": "Phase B Current" },
@@ -91,6 +92,7 @@
       "phase_b_power_factor": { "name": "Phase B Power Factor" },
       "phase_b_angle": { "name": "Phase B Phase Angle" },
       "phase_b_energy_import": { "name": "Phase B Energy Import" },
+      "phase_b_energy_export": { "name": "Phase B Energy Export" },
       "phase_b_cycle_cost": { "name": "Phase B Cycle Cost" },
       "phase_c_voltage": { "name": "Phase C Voltage" },
       "phase_c_current": { "name": "Phase C Current" },
@@ -98,10 +100,12 @@
       "phase_c_power_factor": { "name": "Phase C Power Factor" },
       "phase_c_angle": { "name": "Phase C Phase Angle" },
       "phase_c_energy_import": { "name": "Phase C Energy Import" },
+      "phase_c_energy_export": { "name": "Phase C Energy Export" },
       "phase_c_cycle_cost": { "name": "Phase C Cycle Cost" },
       "neutral_current": { "name": "Neutral Current" },
       "neutral_apparent_power": { "name": "Aux Apparent Power" },
       "neutral_cycle_cost": { "name": "Neutral / Aux Cycle Cost" },
+      "aux_cycle_energy": { "name": "Aux Circuit Cycle Energy" },
       "today_energy_import": { "name": "Today Energy Import" },
       "today_energy_export": { "name": "Today Energy Export" },
       "today_solar_generation": { "name": "Today Solar Generation" },
@@ -109,6 +113,8 @@
       "billing_cycle_export": { "name": "Billing Cycle Export" },
       "billing_cycle_solar_generation": { "name": "Billing Cycle Solar Generation" },
       "year_energy_import": { "name": "Year Energy Import" },
+      "year_energy_export": { "name": "Year Energy Export" },
+      "year_solar_generation": { "name": "Year Solar Generation" },
       "solar_generation_power": { "name": "Solar Generation Power" },
       "solar_self_consumption": { "name": "Solar Self-Consumption" },
       "today_electricity_cost": { "name": "Today Electricity Cost" },
@@ -118,6 +124,7 @@
       "billing_cycle_export_credit": { "name": "Billing Cycle Export Credit" },
       "billing_cycle_net_bill": { "name": "Billing Cycle Net Bill" },
       "current_tariff_rate": { "name": "Current Tariff Rate" },
+      "current_export_rate": { "name": "Current Export Rate" },
       "current_tariff_tier": { "name": "Current Tariff Tier" },
       "current_tou_period": { "name": "Current TOU Period" },
       "tariff_tier_progress": { "name": "Tariff Tier Progress" },
@@ -151,6 +158,9 @@
     },
     "event": {
       "electrical_alarm_event": { "name": "Electrical Alarm Event" }
+    },
+    "update": {
+      "firmware_update": { "name": "Firmware Update" }
     }
   }
 }

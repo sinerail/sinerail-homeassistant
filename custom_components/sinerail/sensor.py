@@ -87,6 +87,14 @@ def _ch_cycle_cost(data: SineRailData, idx: int) -> float | None:
     return None
 
 
+def _ch_cycle_kwh(data: SineRailData, idx: int) -> float | None:
+    channels = data.energy_stats.get("channels")
+    if isinstance(channels, list) and len(channels) > idx:
+        val = channels[idx].get("cycle_kwh")
+        return float(val) if val is not None else None
+    return None
+
+
 def _is_neutral_topo(data: SineRailData) -> bool:
     return str(data.telemetry.get("topo") or "3P4W") in ("3P4W", "3P3W")
 
@@ -187,9 +195,22 @@ def _phase_descriptions() -> list[SineRailSensorEntityDescription]:
                     ),
                 ),
                 SineRailSensorEntityDescription(
+                    key=f"phase_{ph}_energy_export",
+                    slot=f"e_exp{idx}",
+                    translation_key=f"phase_{ph}_energy_export",
+                    device_class=SensorDeviceClass.ENERGY,
+                    state_class=SensorStateClass.TOTAL_INCREASING,
+                    native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+                    suggested_display_precision=3,
+                    value_fn=lambda d, i=idx: _to_float(
+                        _arr_item(d.energy_stats, ("lifetime", "ph_exp"), i)
+                    ),
+                ),
+                SineRailSensorEntityDescription(
                     key=f"phase_{ph}_cycle_cost",
                     slot=f"ch{idx}_cy_cost",
                     translation_key=f"phase_{ph}_cycle_cost",
+                    device_class=SensorDeviceClass.MONETARY,
                     state_class=SensorStateClass.TOTAL,
                     suggested_display_precision=2,
                     value_fn=lambda d, i=idx: _ch_cycle_cost(d, i),
@@ -330,10 +351,21 @@ SENSOR_DESCRIPTIONS: tuple[SineRailSensorEntityDescription, ...] = (
         key="neutral_cycle_cost",
         slot="ch3_cy_cost",
         translation_key="neutral_cycle_cost",
+        device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
         value_fn=lambda d: _ch_cycle_cost(d, 3),
         unit_fn=_currency_unit,
+    ),
+    SineRailSensorEntityDescription(
+        key="aux_cycle_energy",
+        slot="e_cyc_ch3",
+        translation_key="aux_cycle_energy",
+        device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        suggested_display_precision=3,
+        value_fn=lambda d: None if _is_neutral_topo(d) else _ch_cycle_kwh(d, 3),
     ),
     # --- Energy stats & billing ---
     SineRailSensorEntityDescription(
@@ -405,6 +437,26 @@ SENSOR_DESCRIPTIONS: tuple[SineRailSensorEntityDescription, ...] = (
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         suggested_display_precision=3,
         value_fn=lambda d: _to_float(_nested(d.energy_stats, "year", "imp")),
+    ),
+    SineRailSensorEntityDescription(
+        key="year_energy_export",
+        slot="e_yr_exp",
+        translation_key="year_energy_export",
+        device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        suggested_display_precision=3,
+        value_fn=lambda d: _to_float(_nested(d.energy_stats, "year", "exp")),
+    ),
+    SineRailSensorEntityDescription(
+        key="year_solar_generation",
+        slot="e_yr_sol",
+        translation_key="year_solar_generation",
+        device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        suggested_display_precision=3,
+        value_fn=lambda d: _to_float(_nested(d.energy_stats, "year", "sol")),
     ),
     SineRailSensorEntityDescription(
         key="solar_generation_power",
@@ -492,6 +544,15 @@ SENSOR_DESCRIPTIONS: tuple[SineRailSensorEntityDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=4,
         value_fn=lambda d: _to_float(d.energy_stats.get("current_import_rate")),
+        unit_fn=_rate_unit,
+    ),
+    SineRailSensorEntityDescription(
+        key="current_export_rate",
+        slot="rate_exp",
+        translation_key="current_export_rate",
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=4,
+        value_fn=lambda d: _to_float(d.energy_stats.get("current_export_rate")),
         unit_fn=_rate_unit,
     ),
     SineRailSensorEntityDescription(

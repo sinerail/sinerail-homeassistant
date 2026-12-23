@@ -154,6 +154,38 @@ SAMPLE_ENERGY_STATS: dict[str, Any] = {
     ],
 }
 
+SAMPLE_OTA_EMPTY_URL: dict[str, Any] = {
+    "checked": True,
+    "update_available": True,
+    "state": "idle",
+    "progress_pct": 0,
+    "current_ver": "1.0.0-m7",
+    "latest_ver": "1.0.0",
+    "build_time": "2026-12-12",
+    "release_notes": "Initial public release",
+    "ota_bin_url": "",
+    "sha256": "",
+    "size": 0,
+    "checked_epoch": 1766380000,
+    "error": "",
+}
+
+SAMPLE_OTA_VALID: dict[str, Any] = {
+    "checked": True,
+    "update_available": True,
+    "state": "idle",
+    "progress_pct": 0,
+    "current_ver": "1.0.0-m7",
+    "latest_ver": "1.0.1",
+    "build_time": "2026-12-23",
+    "release_notes": "Fix OTA manifest validation and Modbus scaling.",
+    "ota_bin_url": "https://sinerail.com/fw/em4-1.0.1.bin",
+    "sha256": "0" * 64,
+    "size": 1439936,
+    "checked_epoch": 1766380100,
+    "error": "",
+}
+
 SAMPLE_METRICS_TEXT = """# HELP em4_active_power_watts Total active power in watts
 # TYPE em4_active_power_watts gauge
 em4_active_power_watts 3456.70
@@ -170,6 +202,7 @@ def sample_data() -> SineRailData:
         telemetry=dict(SAMPLE_TELEMETRY),
         alarms=dict(SAMPLE_ALARMS),
         energy_stats=dict(SAMPLE_ENERGY_STATS),
+        ota=dict(SAMPLE_OTA_EMPTY_URL),
         uptime_s=86421,
     )
 

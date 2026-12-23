@@ -1,7 +1,7 @@
 [project]
 name = "sinerail-homeassistant"
-version = "1.0.2"
-description = "Home Assistant custom integration for SineRail EM4-PoE smart energy meters"
+version = "1.0.3"
+description = "Official Home Assistant integration for SineRail smart DIN-rail devices and energy monitoring hardware"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
