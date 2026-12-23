@@ -1,10 +1,10 @@
 /**
  * SineRail EM4-PoE Cockpit — Official Home Assistant Lovelace Card
  * Zero-dependency ES Module, HA Theme-Adaptive (Light/Dark), Telemetry | Energy & Billing | Alerts Tabs, HACS & Sections ready.
- * Version: 1.1.0
+ * Version: 1.2.2
  */
 
-const CARD_VERSION = '1.2.0';
+const CARD_VERSION = '1.2.2';
 const PH_COL_DARK = ['#F59E0B', '#38BDF8', '#A855F7', '#94A3B8'];
 const PH_COL_LIGHT = ['#D97706', '#0284C7', '#7C3AED', '#64748B'];
 
@@ -973,7 +973,7 @@ class SineRailEm4Card extends HTMLElement {
       if (devName && s.toLowerCase().startsWith(devName.toLowerCase())) {
         s = s.slice(devName.length).trim();
       }
-      s = s.replace(/\s+(Active\s+Power|Apparent\s+Power|Power\s+Factor|Power|Voltage|Current)$/i, '').trim();
+      s = s.replace(/\s*(Active\s+Power|Apparent\s+Power|Power\s+Factor|Power|Voltage|Current|有功功率|视在功率|功率因数|功率|相电压|电压|电流)$/i, '').trim();
       return s || defaultLabels[idx];
     });
 
@@ -1666,10 +1666,10 @@ class SineRailEm4Card extends HTMLElement {
     this._$('ll-ca').textContent = Number.isFinite(uca) ? `${uca.toFixed(1)} V` : '—';
 
     this._drawPhasor(u, cur, p, pf, wiringStr);
-    this._updateAlertsPane(m, wiringStr);
+    this._updateAlertsPane(m, wiringStr, res);
   }
 
-  _updateAlertsPane(m, wiringStr) {
+  _updateAlertsPane(m, wiringStr, res) {
     const active = [];
     let hasCrit = false;
     let matrixHtml = '';
