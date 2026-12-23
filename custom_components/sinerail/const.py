@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "sinerail"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 MANUFACTURER: Final = "SineRail"
 MODEL: Final = "EM4-PoE"

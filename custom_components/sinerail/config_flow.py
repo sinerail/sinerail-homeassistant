@@ -24,6 +24,7 @@ from .api import (
     SineRailDeviceMeta,
     SineRailError,
     derive_device_meta,
+    normalize_host_and_port,
 )
 from .const import (
     CONF_SCAN_INTERVAL,
@@ -85,8 +86,10 @@ class SineRailConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            host = str(user_input[CONF_HOST]).strip()
-            port = int(user_input.get(CONF_PORT, DEFAULT_PORT))
+            host, port = normalize_host_and_port(
+                str(user_input[CONF_HOST]),
+                int(user_input.get(CONF_PORT, DEFAULT_PORT)),
+            )
             password = (user_input.get(CONF_PASSWORD) or "").strip() or None
 
             try:
@@ -289,8 +292,10 @@ class SineRailConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            host = str(user_input[CONF_HOST]).strip()
-            port = int(user_input.get(CONF_PORT, DEFAULT_PORT))
+            host, port = normalize_host_and_port(
+                str(user_input[CONF_HOST]),
+                int(user_input.get(CONF_PORT, DEFAULT_PORT)),
+            )
             raw_pw = str(user_input.get(CONF_PASSWORD) or "").strip()
             password = raw_pw if raw_pw else entry.data.get(CONF_PASSWORD)
 

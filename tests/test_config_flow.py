@@ -32,6 +32,21 @@ def _make_flow() -> SineRailConfigFlow:
     return flow
 
 
+async def test_user_flow_normalizes_http_url() -> None:
+    flow = _make_flow()
+    meta = derive_device_meta(SAMPLE_STATUS, "10.2.18.119")
+    with patch(
+        "custom_components.sinerail.config_flow._async_probe_device",
+        new=AsyncMock(return_value=(meta, False)),
+    ) as probe:
+        result = await flow.async_step_user({CONF_HOST: "http://10.2.18.119/", CONF_PORT: 80})
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == {CONF_HOST: "10.2.18.119", CONF_PORT: 80}
+    assert probe.await_args.args[1] == "10.2.18.119"
+    assert probe.await_args.args[2] == 80
+
+
 async def test_user_flow_no_auth_creates_entry() -> None:
     flow = _make_flow()
     meta = derive_device_meta(SAMPLE_STATUS, "10.2.18.119")

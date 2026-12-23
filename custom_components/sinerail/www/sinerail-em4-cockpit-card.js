@@ -411,11 +411,53 @@ function pickLang(hass, cfgLang) {
   return I18N[base] ? base : 'en';
 }
 
+function getSineRailSourceTag(hass, d) {
+  if (!d) return '';
+  const mapDomain = dom => {
+    const k = String(dom || '').toLowerCase();
+    if (k === 'sinerail') return 'Local HTTP';
+    if (k === 'mqtt') return 'MQTT';
+    if (k === 'esphome') return 'ESPHome';
+    return '';
+  };
+  if (Array.isArray(d.identifiers)) {
+    for (const pair of d.identifiers) {
+      if (Array.isArray(pair) && pair.length >= 1) {
+        const tag = mapDomain(pair[0]);
+        if (tag) return tag;
+      }
+    }
+  }
+  if (hass?.entities && d.id) {
+    for (const e of Object.values(hass.entities)) {
+      if (e.device_id === d.id && e.platform) {
+        const tag = mapDomain(e.platform);
+        if (tag) return tag;
+      }
+    }
+  }
+  return '';
+}
+
 function findSineRailDevices(hass) {
   const devs = Object.values(hass?.devices || {});
+  const allEntities = hass?.entities ? Object.values(hass.entities) : [];
   return devs.filter(d => {
-    const mf = (d.manufacturer || '').toLowerCase();
+    if (d.entry_type === 'service') return false;
+    if (Array.isArray(d.identifiers)) {
+      if (d.identifiers.some(pair => Array.isArray(pair) && (pair[0] === 'marketplace' || pair[0] === 'hacs'))) {
+        return false;
+      }
+    }
     const mdl = (d.model || '').toLowerCase();
+    if (mdl === 'integration' || mdl === 'plugin' || mdl === 'theme') return false;
+    if (allEntities.length && d.id) {
+      const devEnts = allEntities.filter(e => e.device_id === d.id);
+      if (devEnts.length && devEnts.every(e => e.platform === 'marketplace' || e.platform === 'hacs')) {
+        return false;
+      }
+    }
+    const mf = (d.manufacturer || '').toLowerCase();
     const nm = (d.name_by_user || d.name || '').toLowerCase();
     return mf.includes('sinerail') || mdl.includes('em4-poe') || nm.includes('sinerail');
   });
@@ -2188,7 +2230,9 @@ class SineRailEm4CardEditor extends HTMLElement {
   _render() {
     const devs = findSineRailDevices(this._hass);
     const devOpts = `<option value="">${escHtml(this._t('ed_auto'))}</option>` + devs.map(d => {
-      const label = `${d.name_by_user || d.name || d.id}${d.sw_version ? ' (FW ' + d.sw_version + ')' : ''}`;
+      const srcTag = getSineRailSourceTag(this._hass, d);
+      const metaParts = [srcTag, d.sw_version ? 'FW ' + d.sw_version : ''].filter(Boolean);
+      const label = `${d.name_by_user || d.name || d.id}${metaParts.length ? ' [' + metaParts.join(' · ') + ']' : ''}`;
       return `<option value="${escHtml(d.id)}"${this._config.device_id === d.id ? ' selected' : ''}>${escHtml(label)}</option>`;
     }).join('');
 

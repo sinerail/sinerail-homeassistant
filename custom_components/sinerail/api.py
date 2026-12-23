@@ -6,6 +6,7 @@ import asyncio
 from dataclasses import dataclass, field
 import re
 from typing import Any
+from urllib.parse import urlsplit
 
 import aiohttp
 
@@ -79,6 +80,20 @@ def normalize_mac(raw: str | None) -> str | None:
     if not _MAC_RE.match(cleaned):
         return None
     return cleaned.lower()
+
+
+def normalize_host_and_port(raw_host: str, port: int = DEFAULT_PORT) -> tuple[str, int]:
+    """Strip scheme, path, query, and extract optional port from user-entered host."""
+    cleaned = raw_host.strip()
+    if not cleaned:
+        return "", int(port)
+    parse_target = cleaned if "://" in cleaned else f"http://{cleaned}"
+    parsed = urlsplit(parse_target)
+    host = (parsed.hostname or "").strip().rstrip("/")
+    resolved_port = int(port)
+    if parsed.port is not None and resolved_port == DEFAULT_PORT:
+        resolved_port = parsed.port
+    return host or cleaned.rstrip("/"), resolved_port
 
 
 def _slugify_anchor(raw: str) -> str:
@@ -159,8 +174,7 @@ class SineRailApiClient:
         password: str | None = None,
         timeout: float = 10.0,
     ) -> None:
-        self._host = host.strip()
-        self._port = int(port)
+        self._host, self._port = normalize_host_and_port(host, int(port))
         self._session = session
         self._password = password or None
         self._timeout = aiohttp.ClientTimeout(total=timeout)

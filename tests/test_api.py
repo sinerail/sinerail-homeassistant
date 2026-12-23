@@ -14,6 +14,7 @@ from custom_components.sinerail.api import (
     SineRailAuthLockedError,
     SineRailConnectionError,
     derive_device_meta,
+    normalize_host_and_port,
     normalize_mac,
     parse_uptime_from_metrics,
 )
@@ -39,6 +40,13 @@ class _FakeResp:
 
     async def text(self):
         return self._text
+
+
+def test_normalize_host_and_port() -> None:
+    assert normalize_host_and_port("10.2.18.119") == ("10.2.18.119", 80)
+    assert normalize_host_and_port("http://sinerail-em4-47c4.local/") == ("sinerail-em4-47c4.local", 80)
+    assert normalize_host_and_port("https://10.2.18.119:8080/status") == ("10.2.18.119", 8080)
+    assert normalize_host_and_port("10.2.18.119:81") == ("10.2.18.119", 81)
 
 
 def test_normalize_mac_and_derive_meta_priority() -> None:
