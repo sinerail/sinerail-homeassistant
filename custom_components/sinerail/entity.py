@@ -35,7 +35,7 @@ class SineRailEntity(CoordinatorEntity[SineRailDataUpdateCoordinator]):
             connections=connections,
             manufacturer=MANUFACTURER,
             model=meta.model,
-            name=f"SineRail EM4-PoE ({meta.hostname})",
+            name=f"SineRail {meta.model} ({meta.hostname})",
             sw_version=meta.fw_version,
             hw_version=meta.hw_version,
             serial_number=meta.serial_number,

@@ -46,6 +46,7 @@ async def async_get_config_entry_diagnostics(
                 "telemetry": data.telemetry,
                 "alarms": data.alarms,
                 "energy_stats": data.energy_stats,
+                "ota": data.ota,
                 "uptime_s": data.uptime_s,
             }
             if data

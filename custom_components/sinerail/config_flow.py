@@ -120,7 +120,7 @@ class SineRailConfigFlow(ConfigFlow, domain=DOMAIN):
                 if password:
                     data[CONF_PASSWORD] = password
                 return self.async_create_entry(
-                    title=f"SineRail EM4-PoE ({meta.hostname})",
+                    title=f"SineRail {meta.model} ({meta.hostname})",
                     data=data,
                 )
 
@@ -159,7 +159,7 @@ class SineRailConfigFlow(ConfigFlow, domain=DOMAIN):
                     errors["base"] = "invalid_auth"
                 else:
                     return self.async_create_entry(
-                        title=f"SineRail EM4-PoE ({meta.hostname})",
+                        title=f"SineRail {meta.model} ({meta.hostname})",
                         data={
                             CONF_HOST: self._host,
                             CONF_PORT: self._port,
@@ -230,7 +230,7 @@ class SineRailConfigFlow(ConfigFlow, domain=DOMAIN):
                 if password:
                     data[CONF_PASSWORD] = password
                 return self.async_create_entry(
-                    title=f"SineRail EM4-PoE ({meta.hostname})",
+                    title=f"SineRail {meta.model} ({meta.hostname})",
                     data=data,
                 )
 

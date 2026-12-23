@@ -1,6 +1,6 @@
 [project]
 name = "sinerail-homeassistant"
-version = "1.0.3"
+version = "1.0.4"
 description = "Official Home Assistant integration for SineRail smart DIN-rail devices and energy monitoring hardware"
 readme = "README.md"
 license = { text = "MIT" }
